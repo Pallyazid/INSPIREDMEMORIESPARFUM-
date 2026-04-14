@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUX Perfume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins;
+  background:#0b0b0b;
+  color:#fff;
+}
+
+h1,h2{font-family:Playfair Display}
+
+/* NAVBAR */
+header{
+  position:fixed;
+  width:100%;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+/* HERO (SUDAH ADA BACKGROUND GAMBAR) */
+.hero{
+  height:133vh;
+  background:
+  linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.85)),
+  url('assets/img/hero.jpeg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:60px;
+  letter-spacing:5px;
+}
+
+.hero p{
+  color:#ccc;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:14px 35px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  letter-spacing:1px;
+
+  background:linear-gradient(135deg,#d4af37,#f5d76e);
+  color:#000;
+
+  transition:0.3s;
+  box-shadow:0 5px 20px rgba(212,175,55,0.4);
+}
+
+.btn:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 10px 30px rgba(212,175,55,0.7);
+}
+
+.btn:active{
+  transform:scale(0.95);
+}
+
+.section{
+  padding:100px 60px;
+}
+
+/* PRODUK */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#141414;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+.card img{
+  width:100%;
+  height:350px;
+  object-fit:contain;
+  background:#000;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.price{
+  color:#c9a86a;
+  margin:10px 0;
+}
+
+.buy-btn{
+  width:100%;
+  margin-top:10px;
+
+  background:linear-gradient(135deg,#d4af37,#f5d76e) !important;
+  color:#000 !important;
+
+  border:none;
+  padding:12px;
+  border-radius:25px;
+
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+
+  cursor:pointer;
+  transition:0.3s;
+
+  box-shadow:0 4px 15px rgba(212,175,55,0.4);
+}
+
+/* hover */
+.buy-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(212,175,55,0.6);
+}
+
+/* klik */
+.buy-btn:active{
+  transform:scale(0.95);
+}
+
+/* efek hover */
+.buy-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(212,175,55,0.5);
+}
+
+/* efek klik */
+.buy-btn:active{
+  transform:scale(0.95);
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,.85);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-box{
+  background:#1a1a1a;
+  padding:25px;
+  border-radius:10px;
+  width:300px;
+}
+
+.modal-box input,
+.modal-box select{
+  width:100%;
+  margin:8px 0;
+  padding:10px;
+  border:none;
+  border-radius:6px;
+}
+
+.qr{
+  display:none;
+  text-align:center;
+  margin-top:10px;
+}
+
+.qr img{
+  width:150px;
+}
+
+footer{
+  text-align:center;
+  padding:40px;
+  background:#000;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>INSPIRED MEMORIES</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h1>SMELL THE MEMORY</h1>
+<p>Parfum premium yang meninggalkan kesan tak terlupakan</p>
+<a href="#produk" class="btn">Lihat Produk</a>
+</div>
+</section>
+
+<!-- PRODUK -->
+<section class="section" id="produk">
+<h2>Produk Premium</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="assets/img/parfum1.jpeg">
+<div class="card-content">
+<h3>Luxury 30ML</h3>
+<div class="price">Rp 100.000</div>
+<button onclick="openForm('Luxury','Rp100.000','normal')">
+  Beli Sekarang
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="assets/img/parfum2.jpeg">
+<div class="card-content">
+<h3>SIGNATURE BLUE 60ML</h3>
+<div class="price">Rp 250.000</div>
+<button onclick="openForm('Signature Blue','Rp250.000','normal')">
+  Beli Sekarang
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="assets/img/HERO2.jpeg">
+<div class="card-content">
+<h3>NEW SIGNATURE 60ML</h3>
+<div class="price">Rp 300.000</div>
+<button onclick="openForm('New Signature','Rp300.000','special')">
+  Beli Sekarang
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="assets/img/parfum3.jpeg">
+<div class="card-content">
+<h3>BEST AROMA NEW SIGNATURE 60ML</h3>
+<div class="price">Rp 300.000</div>
+<button onclick="openForm('New Signature','Rp300.000','none')">
+  Beli Sekarang
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="assets/img/parfum4.jpeg">
+<div class="card-content">
+<h3>BEST AROMA NEW SIGNATURE 60ML</h3>
+<div class="price">Rp 300.000</div>
+<button onclick="openForm('New Signature','Rp300.000','none')">
+  Beli Sekarang
+</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 INSPIRED MEMORIES PARFUME
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-box">
+
+<h3 id="produkNama"></h3>
+
+<input type="text" id="nama" placeholder="Nama">
+<input type="text" id="hp" placeholder="No HP">
+<input type="text" id="alamat" placeholder="Alamat">
+
+<select id="aroma">
+<option>Pilih Aroma</option>
+<option>Aqua Breeze</option>
+<option>Blue Man</option>
+<option>VIP Black</option>
+<option>Smoky Oud</option>
+<option>Vanil</option>
+</select>
+
+<button class="buy-btn" onclick="lanjutBayar()">Lanjut Bayar</button>
+
+<div class="qr" id="qrBox">
+<p>Scan QR untuk bayar</p>
+<img src="assets/img/qris.jpeg">
+</div>
+
+<button onclick="closeForm()" style="margin-top:10px;">Tutup</button>
+
+</div>
+</div>
+
+<script>
+let produkDipilih = '';
+let hargaDipilih = '';
+
+function openForm(nama, harga, tipe){
+  produkDipilih = nama;
+  hargaDipilih = harga;
+
+  document.getElementById('produkNama').innerText = nama + ' - ' + harga;
+  document.getElementById('modal').style.display = 'flex';
+
+  let aromaBox = document.getElementById('aroma');
+
+  // reset isi
+  aromaBox.innerHTML = '<option>Pilih Aroma</option>';
+
+  if(tipe === 'normal'){
+    aromaBox.style.display = 'block';
+    aromaBox.innerHTML += `
+      <option>Pilih Aroma</option>
+<option>Aqua Breeze</option>
+<option>Blue Man</option>
+<option>VIP Black</option>
+<option>Smoky Oud</option>
+<option>Vanil</option>
+<option>amber wood</option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+<option></option>
+    `;
+  }
+
+  else if(tipe === 'special'){
+    aromaBox.style.display = 'block';
+    aromaBox.innerHTML += `
+      <option>Ronin</option>
+      <option>The Message</option>
+      <option>Midnight Rose</option>
+    `;
+  }
+
+  else if(tipe === 'none'){
+    aromaBox.style.display = 'none';
+  }
+}
+
+function closeForm(){
+  document.getElementById('modal').style.display = 'none';
+}
+
+function lanjutBayar(){
+  let nama = document.getElementById('nama').value;
+  let hp = document.getElementById('hp').value;
+  let alamat = document.getElementById('alamat').value;
+  let aroma = document.getElementById('aroma').value;
+
+ if(nama=='' || hp=='' || alamat=='' || aroma=='Pilih Aroma'){
+  alert('Lengkapi dulu semua data!');
+  return;
+}
+
+  document.getElementById('qrBox').style.display = 'block';
+
+  let nomor = '6281914438892';
+  let pesan = `MAU ORDER INSPIRED MEMORIES PARFUM DONG
+
+Nama: ${nama}
+HP: ${hp}
+Alamat: ${alamat}
+Produk: ${produkDipilih}
+Harga: ${hargaDipilih}
+Aroma: ${aroma}`;
+
+  window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`);
+}
+</script>
+
+</body>
+</html>
